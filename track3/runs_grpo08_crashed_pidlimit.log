@@ -1,0 +1,239 @@
+W1216 20:37:26.963000 132318 torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1216 20:37:26.996000 132318 torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:   0%|          | 1/473 [00:00<00:58,  8.11it/s]Loading weights:  10%|▉         | 45/473 [00:00<00:01, 235.04it/s]Loading weights:  17%|█▋        | 79/473 [00:00<00:01, 272.75it/s]Loading weights:  23%|██▎       | 110/473 [00:00<00:01, 286.44it/s]Loading weights:  30%|██▉       | 140/473 [00:00<00:01, 289.01it/s]Loading weights:  36%|███▌      | 171/473 [00:00<00:01, 292.18it/s]Loading weights:  43%|████▎     | 204/473 [00:00<00:00, 298.45it/s]Loading weights:  50%|█████     | 238/473 [00:00<00:00, 306.36it/s]Loading weights:  57%|█████▋    | 270/473 [00:00<00:00, 310.16it/s]Loading weights:  64%|██████▍   | 302/473 [00:01<00:00, 306.31it/s]Loading weights:  74%|███████▎  | 348/473 [00:01<00:00, 340.29it/s]Loading weights:  91%|█████████ | 431/473 [00:01<00:00, 480.85it/s]Loading weights: 100%|██████████| 473/473 [00:01<00:00, 351.64it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1351.15it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1750.75it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  50%|████▉     | 166/335 [00:00<00:00, 1643.88it/s]Fetching 335 files:  99%|█████████▉| 331/335 [00:00<00:00, 1617.21it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1619.44it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1734.92it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  45%|████▍     | 150/335 [00:00<00:00, 1468.66it/s]Fetching 335 files:  89%|████████▊ | 297/335 [00:00<00:00, 1349.95it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1371.06it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1686.52it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 2673.27it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1669.33it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 2177.68it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1813.77it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  44%|████▎     | 146/335 [00:00<00:00, 1458.21it/s]Fetching 335 files:  87%|████████▋ | 292/335 [00:00<00:00, 1340.72it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1351.19it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1416.10it/s]
+/workspace/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/workspace/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"iter": 0, "reward_mean": 0.3055555555555556, "groups_with_signal": 1, "samples": 30, "loss": 0.04762216657400131, "steps_per_ep": 4.944444444444445, "rollout_gen_s": 48.3, "rollout_env_s": 6.0, "env_steps": 112, "train_s": 8.3, "iter_s": 85.0}
+{"iter": 1, "reward_mean": 0.1111111111111111, "groups_with_signal": 4, "samples": 120, "loss": -0.010464877883593258, "steps_per_ep": 4.888888888888889, "rollout_gen_s": 55.1, "rollout_env_s": 1.8, "env_steps": 11, "train_s": 33.6, "iter_s": 112.5}
+{"iter": 2, "reward_mean": 0.5, "groups_with_signal": 6, "samples": 180, "loss": -0.004385830958684297, "steps_per_ep": 5.0, "rollout_gen_s": 51.8, "rollout_env_s": 2.9, "env_steps": 27, "train_s": 51.6, "iter_s": 129.2}
+Traceback (most recent call last):
+  File "/workspace/track3/grpo.py", line 275, in <module>
+    {"grpo": train_grpo, "sft": train_sft, "eval": evaluate}[a.mode](a)
+  File "/workspace/track3/grpo.py", line 163, in train_grpo
+    eps, tm = asyncio.run(rollouts(model, proc, jobs, args, temperature=args.temperature))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/track3/grpo.py", line 105, in rollouts
+    texts += generate(model, proc, items[i:i + args.gen_batch], temperature, args.max_new)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/track3/grpo.py", line 79, in generate
+    out = model.generate(**enc, **kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/peft/peft_model.py", line 2559, in generate
+    outputs = self.base_model.generate(*args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3008, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3205, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 4349, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1914, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1721, in forward
+    outputs = self.language_model(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1355, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 966, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 616, in new_forward
+    return orig_forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 682, in forward
+    chunked_attn_out, chunked_last_recurrent_state = torch_chunk_gated_delta_rule(
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 854, in forward
+    return kernel_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/layers.py", line 102, in forward
+    return chunk_gdn(
+           ^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/ops/gated_delta_rule/chunk.py", line 574, in chunk_gated_delta_rule
+    o, final_state = ChunkGatedDeltaRuleFunction.apply(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/utils/decorators.py", line 152, in wrapper
+    return fn(*processed_args, **processed_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/torch/amp/autocast_mode.py", line 481, in decorate_fwd
+    return fwd(*args, **kwargs)  # pyrefly: ignore [not-callable]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/ops/gated_delta_rule/chunk.py", line 292, in forward
+    g, o, A, final_state, initial_state, g_input = chunk_gated_delta_rule_fwd(
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/ops/gated_delta_rule/chunk.py", line 63, in chunk_gated_delta_rule_fwd
+    g = chunk_local_cumsum(
+        ^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/utils/decorators.py", line 152, in wrapper
+    return fn(*processed_args, **processed_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/ops/utils/cumsum.py", line 473, in chunk_local_cumsum
+    return chunk_local_cumsum_scalar(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/ops/utils/cumsum.py", line 280, in chunk_local_cumsum_scalar
+    chunk_local_cumsum_scalar_kernel[grid](
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/jit.py", line 375, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/autotuner.py", line 503, in run
+    return self.fn.run(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/hub/kernels--kernels-community--fla/snapshots/8ece54e6ffeceb91ce2d1ceaaa007033c10562ae/build/torch-cuda/ops/utils/cache.py", line 378, in run
+    return super().run(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/autotuner.py", line 264, in run
+    used_cached_result = self.check_disk_cache(key, pruned_configs, benchmark)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/autotuner.py", line 222, in check_disk_cache
+    bench_fn()
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/autotuner.py", line 255, in benchmark
+    timings = {config: self._bench(*args, config=config, **kwargs) for config in pruned_configs}
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/autotuner.py", line 184, in _bench
+    return self.do_bench(kernel_call, quantiles=(0.5, 0.2, 0.8))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/testing.py", line 317, in do_bench
+    fn()
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/autotuner.py", line 170, in kernel_call
+    self.fn.run(
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/jit.py", line 765, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/runtime/jit.py", line 917, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/compiler/compiler.py", line 327, in compile
+    next_module = compile_ir(module, metadata)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/backends/nvidia/compiler.py", line 670, in <lambda>
+    stages["cubin"] = lambda src, metadata: self.make_cubin(src, metadata, options, self.target.arch)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/triton/backends/nvidia/compiler.py", line 617, in make_cubin
+    subprocess.run(ptxas_cmd, check=True, close_fds=False, stderr=flog)
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1840, in _execute_child
+    self._posix_spawn(args, executable, env, restore_signals,
+  File "/usr/lib/python3.12/subprocess.py", line 1784, in _posix_spawn
+    self.pid = os.posix_spawn(executable, args, env, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable: '/workspace/venv/lib/python3.12/site-packages/triton/backends/nvidia/bin/ptxas'

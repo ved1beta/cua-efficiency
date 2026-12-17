@@ -1,0 +1,231 @@
+{
+ "gpu_hour_usd": 0.44,
+ "leaderboard": [
+  {
+   "agent": "oracle",
+   "episodes": 38,
+   "success": 0.947,
+   "steps_per_task": 1.53,
+   "model_s_per_step_p50": NaN,
+   "model_s_per_step_p99": NaN,
+   "env_s_per_step_p50": NaN,
+   "in_tok_per_task": 0,
+   "out_tok_per_task": 0,
+   "usd_total": 0.0,
+   "usd_per_success": 0.0,
+   "wall_s_per_task_p50": 3.23,
+   "failures": {
+    "wrong_done": 2,
+    "ok": 36
+   },
+   "action_source": {
+    "vlm": 58
+   },
+   "pareto": false
+  },
+  {
+   "agent": "qwen3.5-0.8b",
+   "episodes": 76,
+   "success": 0.447,
+   "steps_per_task": 10.0,
+   "model_s_per_step_p50": 0.155,
+   "model_s_per_step_p99": 0.316,
+   "env_s_per_step_p50": 0.275,
+   "in_tok_per_task": 12562,
+   "out_tok_per_task": 139,
+   "usd_total": 0.01529,
+   "usd_per_success": 0.00045,
+   "wall_s_per_task_p50": 6.18,
+   "failures": {
+    "ok": 34,
+    "max_steps": 42
+   },
+   "action_source": {
+    "vlm": 760
+   },
+   "pareto": false
+  },
+  {
+   "agent": "qwen3.5-2b",
+   "episodes": 76,
+   "success": 0.763,
+   "steps_per_task": 4.51,
+   "model_s_per_step_p50": 0.649,
+   "model_s_per_step_p99": 1.078,
+   "env_s_per_step_p50": 0.279,
+   "in_tok_per_task": 5627,
+   "out_tok_per_task": 296,
+   "usd_total": 0.02733,
+   "usd_per_success": 0.00047,
+   "wall_s_per_task_p50": 4.57,
+   "failures": {
+    "ok": 58,
+    "wrong_done": 13,
+    "max_steps": 5
+   },
+   "action_source": {
+    "vlm": 343
+   },
+   "pareto": true
+  },
+  {
+   "agent": "qwen3.5-4b",
+   "episodes": 76,
+   "success": 0.763,
+   "steps_per_task": 3.7,
+   "model_s_per_step_p50": 1.144,
+   "model_s_per_step_p99": 2.027,
+   "env_s_per_step_p50": 0.278,
+   "in_tok_per_task": 4409,
+   "out_tok_per_task": 203,
+   "usd_total": 0.0392,
+   "usd_per_success": 0.00068,
+   "wall_s_per_task_p50": 4.47,
+   "failures": {
+    "wrong_done": 7,
+    "ok": 58,
+    "max_steps": 11
+   },
+   "action_source": {
+    "vlm": 281
+   },
+   "pareto": false
+  },
+  {
+   "agent": "qwen3.5-9b",
+   "episodes": 76,
+   "success": 0.868,
+   "steps_per_task": 3.37,
+   "model_s_per_step_p50": 2.032,
+   "model_s_per_step_p99": 4.129,
+   "env_s_per_step_p50": 0.276,
+   "in_tok_per_task": 4284,
+   "out_tok_per_task": 197,
+   "usd_total": 0.06403,
+   "usd_per_success": 0.00097,
+   "wall_s_per_task_p50": 6.68,
+   "failures": {
+    "ok": 66,
+    "wrong_done": 5,
+    "max_steps": 5
+   },
+   "action_source": {
+    "vlm": 256
+   },
+   "pareto": true
+  },
+  {
+   "agent": "qwen3.5-35b-a3b-int4",
+   "episodes": 76,
+   "success": 0.75,
+   "steps_per_task": 2.88,
+   "model_s_per_step_p50": 0.803,
+   "model_s_per_step_p99": 1.572,
+   "env_s_per_step_p50": 0.278,
+   "in_tok_per_task": 3731,
+   "out_tok_per_task": 147,
+   "usd_total": 0.02089,
+   "usd_per_success": 0.00037,
+   "wall_s_per_task_p50": 4.0,
+   "failures": {
+    "wrong_done": 18,
+    "ok": 57,
+    "max_steps": 1
+   },
+   "action_source": {
+    "vlm": 219
+   },
+   "pareto": true
+  },
+  {
+   "agent": "hybrid(s1-4b+qwen3.5-4b)",
+   "episodes": 76,
+   "success": 0.684,
+   "steps_per_task": 7.21,
+   "model_s_per_step_p50": 0.097,
+   "model_s_per_step_p99": 1.976,
+   "env_s_per_step_p50": 0.27,
+   "in_tok_per_task": 4261,
+   "out_tok_per_task": 116,
+   "usd_total": 0.02651,
+   "usd_per_success": 0.00051,
+   "wall_s_per_task_p50": 5.44,
+   "failures": {
+    "ok": 52,
+    "wrong_done": 6,
+    "max_steps": 18
+   },
+   "action_source": {
+    "s1": 344,
+    "vlm": 130,
+    "s1+vlm_text": 74
+   },
+   "pareto": false
+  }
+ ],
+ "per_task": {
+  "click-button": {
+   "oracle": 0.71,
+   "qwen3.5-0.8b": 0.71,
+   "qwen3.5-2b": 0.71,
+   "qwen3.5-4b": 0.57,
+   "qwen3.5-9b": 0.86,
+   "qwen3.5-35b-a3b-int4": 0.57,
+   "hybrid(s1-4b+qwen3.5-4b)": 0.71
+  },
+  "click-icon": {
+   "oracle": 1.0,
+   "qwen3.5-0.8b": 1.0,
+   "qwen3.5-2b": 1.0,
+   "qwen3.5-4b": 1.0,
+   "qwen3.5-9b": 1.0,
+   "qwen3.5-35b-a3b-int4": 1.0,
+   "hybrid(s1-4b+qwen3.5-4b)": 1.0
+  },
+  "color-picker": {
+   "oracle": 1.0,
+   "qwen3.5-0.8b": 0.9,
+   "qwen3.5-2b": 1.0,
+   "qwen3.5-4b": 1.0,
+   "qwen3.5-9b": 1.0,
+   "qwen3.5-35b-a3b-int4": 1.0,
+   "hybrid(s1-4b+qwen3.5-4b)": 1.0
+  },
+  "right-click-menu": {
+   "oracle": 1.0,
+   "qwen3.5-0.8b": 0.0,
+   "qwen3.5-2b": 0.1,
+   "qwen3.5-4b": 0.0,
+   "qwen3.5-9b": 0.5,
+   "qwen3.5-35b-a3b-int4": 0.8,
+   "hybrid(s1-4b+qwen3.5-4b)": 0.0
+  },
+  "spreadsheet-cell": {
+   "oracle": 1.0,
+   "qwen3.5-0.8b": 0.0,
+   "qwen3.5-2b": 1.0,
+   "qwen3.5-4b": 1.0,
+   "qwen3.5-9b": 1.0,
+   "qwen3.5-35b-a3b-int4": 1.0,
+   "hybrid(s1-4b+qwen3.5-4b)": 0.4
+  },
+  "toggle-switch": {
+   "oracle": 1.0,
+   "qwen3.5-0.8b": 0.3,
+   "qwen3.5-2b": 0.5,
+   "qwen3.5-4b": 0.9,
+   "qwen3.5-9b": 0.7,
+   "qwen3.5-35b-a3b-int4": 0.9,
+   "hybrid(s1-4b+qwen3.5-4b)": 0.6
+  },
+  "typing-input": {
+   "oracle": 1.0,
+   "qwen3.5-0.8b": 0.0,
+   "qwen3.5-2b": 1.0,
+   "qwen3.5-4b": 0.9,
+   "qwen3.5-9b": 1.0,
+   "qwen3.5-35b-a3b-int4": 0.0,
+   "hybrid(s1-4b+qwen3.5-4b)": 1.0
+  }
+ }
+}

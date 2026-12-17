@@ -1,0 +1,37 @@
+{
+ "prefix": true,
+ "chunk": 0,
+ "variant": "batched",
+ "prompt_mode": "screen",
+ "hub_kernels": "YES",
+ "quant": "int8dq",
+ "compile": false,
+ "bucket": 0,
+ "load_s": 21.2,
+ "weights_gib": 8.01,
+ "gpu": "NVIDIA A40",
+ "torch": "2.15.0+cu132",
+ "splits": {
+  "demo_real": {
+   "forms": 3,
+   "elements": 196,
+   "top1": 0.6684,
+   "form_acc": 0.0,
+   "p50_form_s": 20.6526,
+   "p99_form_s": 31.7572,
+   "mean_form_s": 24.2449,
+   "elements_per_s": 2.7
+  },
+  "test_synth": {
+   "forms": 100,
+   "elements": 2341,
+   "top1": 0.7031,
+   "form_acc": 0.0,
+   "p50_form_s": 6.2861,
+   "p99_form_s": 15.9879,
+   "mean_form_s": 6.6841,
+   "elements_per_s": 3.5
+  }
+ },
+ "peak_gib": 20.17
+}

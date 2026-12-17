@@ -1,0 +1,5 @@
+{"iter": 14, "reward_mean": 0.9333333333333333, "groups_with_signal": 1, "samples": 12, "loss": -0.3645333151022593, "steps_per_ep": 2.4, "rollout_gen_s": 6.2, "rollout_env_s": 3.4, "env_steps": 42, "train_s": 2.7, "iter_s": 29.1}
+train {"episodes": 63, "success": 0.8888888888888888, "steps_per_ep": 2.7142857142857144, "parse_errors_per_ep": 0.42857142857142855, "env_steps_per_s": 1.3155682974208844, "per_task": {"click-button": 0.5333333333333333, "click-icon": 1.0, "color-picker": 1.0, "right-click-menu": 1.0, "spreadsheet-cell": 1.0, "typing-input": 1.0}}
+heldout_variants {"episodes": 36, "success": 0.8888888888888888, "steps_per_ep": 2.75, "parse_errors_per_ep": 0.5, "env_steps_per_s": 1.3567101205389989, "per_task": {"click-button": 0.8333333333333334, "click-icon": 1.0, "color-picker": 1.0, "right-click-menu": 0.5, "spreadsheet-cell": 1.0, "typing-input": 1.0}}
+heldout_task {"episodes": 15, "success": 1.0, "steps_per_ep": 2.0, "parse_errors_per_ep": 0.0, "env_steps_per_s": 1.1979358162856215, "per_task": {"toggle-switch": 1.0}}
+T3C_DONE

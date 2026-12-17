@@ -1,0 +1,1 @@
+v6 compile: killed after >25 min without finishing (recompiles per shape bucket)

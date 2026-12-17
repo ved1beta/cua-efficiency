@@ -1,0 +1,42 @@
+{
+ "train": {
+  "episodes": 63,
+  "success": 0.47619047619047616,
+  "steps_per_ep": 5.0,
+  "parse_errors_per_ep": 1.746031746031746,
+  "env_steps_per_s": 1.5371301813438791,
+  "per_task": {
+   "click-button": 0.6,
+   "click-icon": 1.0,
+   "color-picker": 1.0,
+   "right-click-menu": 0.0,
+   "spreadsheet-cell": 0.0,
+   "typing-input": 0.0
+  }
+ },
+ "heldout_variants": {
+  "episodes": 36,
+  "success": 0.3888888888888889,
+  "steps_per_ep": 5.0,
+  "parse_errors_per_ep": 1.6666666666666667,
+  "env_steps_per_s": 2.128275908602072,
+  "per_task": {
+   "click-button": 0.8333333333333334,
+   "click-icon": 1.0,
+   "color-picker": 0.5,
+   "right-click-menu": 0.0,
+   "spreadsheet-cell": 0.0,
+   "typing-input": 0.0
+  }
+ },
+ "heldout_task": {
+  "episodes": 15,
+  "success": 0.26666666666666666,
+  "steps_per_ep": 5.0,
+  "parse_errors_per_ep": 2.7333333333333334,
+  "env_steps_per_s": 1.6420010125064857,
+  "per_task": {
+   "toggle-switch": 0.26666666666666666
+  }
+ }
+}

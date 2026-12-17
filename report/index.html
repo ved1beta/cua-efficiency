@@ -1,0 +1,259 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Fast, cheap, trainable CUAs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#555,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--mint:light-dark(#b8f5d0,#b8f5d0);--mintink:light-dark(#0b0b0b,#b8f5d0);--field:light-dark(#b8f5d0,#0f2a1c);--soft:light-dark(#f4f4f4,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 12px}
+h3{font-size:19px;margin:28px 0 8px}
+p{max-width:70ch;margin:0 0 14px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0}
+.hero>div{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.hero .f{background:var(--field)}
+.lede{font-size:18px;color:var(--ink)}
+.meta{color:var(--mut);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 6px}
+.kpi .num{font-size:clamp(26px,2.6vw,38px);font-weight:700;line-height:1;overflow-wrap:anywhere}
+.kpi div:last-child{font-size:14px;color:var(--mut);margin-top:6px}
+.bars{display:grid;gap:9px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--soft);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar.hl .t i{background:var(--mintink)}
+.hero .f .bar .t{background:light-dark(#fff8,#0006)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.scroll{overflow-x:auto;display:flex;gap:22px;white-space:nowrap;border-block:1px solid var(--line);padding-block:12px;font-size:15px}
+.scroll a{flex:none;text-decoration:none;font-weight:600}
+.tw{overflow-x:auto;margin:14px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:13px;color:var(--mut)}
+tr.hl td{background:var(--field)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}
+.note{border-left:3px solid var(--mintink);padding:2px 0 2px 14px;color:var(--ink);margin:14px 0;max-width:70ch}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--ink);font:12.5px Inter,system-ui,sans-serif}
+.axis{stroke:var(--line)}
+ul{padding-left:20px;max-width:70ch}li{margin:5px 0}
+code{font-size:.9em;overflow-wrap:anywhere;background:var(--soft);padding:1px 5px}
+pre{overflow-x:auto;background:var(--soft);padding:14px;font-size:13.5px;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,1fr) 4.6em}.bar span{grid-column:1/-1}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="hero">
+  <div>
+    <p class="meta">Results report · 16–17 Dec 2026 · one NVIDIA A40 (48 GB)</p>
+    <h1>The 4B chooser is 5× faster on CUDA, and SFT beats GRPO on Cua Bench</h1>
+    <p class="lede">Three experiments on Cua's open stack, measuring cost and latency per completed task, not just success rate. All numbers come from runs on one GPU; scripts and raw logs ship with this report.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="num">5.0×</div><div>lower p50 latency per real form for Cua-S1-4B (34.0 s → 6.8 s), same top-1</div></div>
+      <div class="kpi"><div class="num">$0.00037</div><div>per successful task: cheapest agent on the frontier (Qwen3.5-35B-A3B Int4, 75%)</div></div>
+      <div class="kpi"><div class="num" id="k3">—</div><div id="k3t">held-out success, Qwen3.5-0.8B</div></div>
+    </div>
+  </div>
+  <div class="f">
+    <h3 style="margin-top:0">Cua-S1-4B, seconds per real form (p50)</h3>
+    <div class="bars" id="heroBars"></div>
+    <p class="meta" style="margin-top:14px">3 real JevBrowser forms (196 elements) from <code>cua-ai/cua-s1-forms</code>. Each bar adds one change to the one above. The tiny 706K <code>cua-s1-forms</code> model takes 0.034 s for the same form.</p>
+  </div>
+</section>
+
+<div class="band" style="padding-block:0"><div class="wrap"><nav class="scroll"><a href="#t1">1 · Fast Cua-S1</a><a href="#t2">2 · Efficiency-aware Cua Bench</a><a href="#t3">3 · RL on Cua Bench</a><a href="#caveats">What differs from the plan</a><a href="#repro">Reproduce</a></nav></div></div>
+
+<section class="band" id="t1"><div class="wrap">
+  <h2>1 · Shared-prefix reuse gives the 4B chooser most of its 5× speedup</h2>
+  <p>Cua-S1-4B had no CUDA measurements, so this sets the first baseline. That baseline is the repo's own <code>FourBModel.forward</code>, one element per call, on reference PyTorch kernels, which is what the repo's lockfile installs. Each later step is measured on 100 synthetic test forms (2,341 elements) and the 3 real forms (196 elements).</p>
+  <div class="tw"><table class="stack" id="t1table"></table></div>
+  <div class="two">
+    <div>
+      <h3>What each step does</h3>
+      <ul>
+        <li><b>Hub kernels.</b> 24 of Qwen3.5-4B's 32 layers are Gated DeltaNet. Without <code>flash-linear-attention</code> and <code>causal-conv1d</code>, Transformers runs reference PyTorch for them.</li>
+        <li><b>Letter-only readout.</b> The chooser reads only 26 letter logits at the final position, so it can skip the full 248K-vocab projection over every position. I upstreamed the safe version as <code>logits_to_keep=1</code> in <code>FourBModel.forward</code>: the probabilities are bit-identical, peak memory drops by 0.4 GiB, and it runs about 5% faster.</li>
+        <li><b>Per-form batching.</b> Right-padded, so the recurrent state at real tokens is untouched.</li>
+        <li><b>Shared prefix.</b> Every element of a form shares the screen (source record plus all fields), about 66% of each prompt. The prefix is prefilled once. Its hybrid cache (KV for attention layers, conv and recurrent state for DeltaNet layers) is broadcast across the batch, and only each element's options are prefilled. Argmax matched the full batched path on every element I checked.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Where it falls short</h3>
+      <p class="note">int8 weight-only adds speed on long real forms but costs 1.1 points of synthetic top-1, which is over the 0.5-point budget. int8 dynamic activation is slower in eager mode. int4 didn't run because torchao 0.18 needs the <code>mslk</code> package. fp8 isn't supported on Ampere. <code>torch.compile(dynamic=True)</code> kept recompiling and was stopped after 25 minutes.</p>
+      <p class="note">On this task family the 706K model is far better. It scores 1.000 on real forms and 0.9995 on the full 24,370-element synthetic test set, against the 4B's 0.673 and 0.717. The 4B picks the right document value 92% of the time when a field should be filled. Its misses are almost all fields it should leave empty: it fills about 75% of them. The forms dataset is built around look-alike decoy values, while the 4B was trained with one pre-matched value per field.</p>
+    </div>
+  </div>
+</div></section>
+<hr>
+
+<section class="band" id="t2"><div class="wrap">
+  <h2>2 · At the same success rate, cost per success differs by up to 1.5×</h2>
+  <p>Task pack: the 7 cua-bench-basic tasks (38 variants) whose reference solution scores 1.0 on the simulated provider, each run twice: 76 episodes per agent. Every agent gets the same input: the 1024×768 screenshot plus the DOM element list with screen centres. They all answer with one action per turn, with a cap of 10 steps. Self-hosted models are served by vLLM 0.35 on the A40, one request at a time. Cost assumes <b>$0.44 per A40-hour</b> times model-busy seconds, which is an upper bound because a batched server would amortise it.</p>
+  <div class="two">
+    <div>
+      <h3>Success vs dollars per successful task</h3>
+      <svg id="scatter" height="330" role="img" aria-label="Scatter plot of success rate against dollars per successful task"></svg>
+      <p class="meta">Mint points are on the Pareto frontier (cheaper and at least as successful as everything to their right). The reference solution reaches 94.7%; click-button fails 2 of its 7 variants because its random layout can push the target out of view.</p>
+    </div>
+    <div>
+      <h3>Findings</h3>
+      <ul>
+        <li><b>Cheapest:</b> the 35B-A3B MoE at Int4 is fastest per step for its quality (0.80 s p50) and uses the fewest steps (2.9). Its weak spot is <code>typing-input</code> (0/10, clicks 70 px below the field).</li>
+        <li><b>Most successful:</b> 9B at 86.8%, for 2.1× the cost per success of the cheapest.</li>
+        <li><b>0.8B</b> almost never calls <code>done()</code>: 42 of 76 episodes ran to the cap. That also makes it the most token-hungry agent (12.6K input tokens per task).</li>
+        <li><b>Hybrid</b> (S1-4B picks the element, the Qwen3.5-4B VLM writes text and handles low-confidence steps): System 1 steps take 0.10 s instead of 1.14 s, and cost per success is 25% lower than 4B alone. Success is 8 points lower, mostly because S1 doesn't stop (18 capped episodes).</li>
+        <li><b>right-click-menu</b> is the hardest task: models right-click correctly, then click about 20 px below the "Copy" item. Only 35B (8/10) and 9B (5/10) solve it.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tw"><table class="stack" id="t2table"></table></div>
+  <h3>Success by task</h3>
+  <div class="tw"><table class="stack" id="t2tasks"></table></div>
+  <p class="note">There is no frontier API baseline. No API key was available on the box, so that row of the plan is missing. The harness already supports it: <code>--agent anthropic --model …</code> or <code>--agent openai --base-url …</code>, and <code>analyze.py "name=run.jsonl:api:IN,OUT"</code> prices it per million tokens.</p>
+</div></section>
+<hr>
+
+<section class="band" id="t3"><div class="wrap">
+  <h2 id="t3h">3 · Cua Bench as an RL environment</h2>
+  <p>Simulated Cua Bench tasks are wrapped as an HTTP environment (<code>/reset</code>, <code>/step</code>, <code>/evaluate</code>), and the reward is the task's own evaluator score. The policy is Qwen3.5-0.8B with LoRA (r=16), using the same prompt and action syntax as the Track 2 agents, with 5 steps per episode. Split: 21 training variants across 6 tasks; <b>held-out variants</b> are the last 2 variants of each training task (12); <b>held-out task</b> is toggle-switch, never seen in training (5 variants). Each evaluation is greedy decoding, 3 repeats per variant.</p>
+  <div class="two">
+    <div>
+      <h3>Success by split</h3>
+      <div id="t3bars"></div>
+      <div class="tw"><table class="stack" id="t3table"></table></div>
+    </div>
+    <div>
+      <h3>GRPO training reward (mean over 30 rollouts per iteration)</h3>
+      <svg id="curve" height="240" role="img" aria-label="GRPO mean reward per iteration"></svg>
+      <p class="meta" id="t3curvenote"></p>
+    </div>
+  </div>
+  <div id="t3find"></div>
+  <h3>Environment throughput</h3>
+  <p id="t3tp"></p>
+</div></section>
+<hr>
+
+<section class="band" id="caveats"><div class="wrap">
+  <h2>What differs from the plan</h2>
+  <ul>
+    <li><b>Simulated provider.</b> The repo's cua-bench 0.4 dropped the Playwright simulated provider, and native sandboxes need gVisor or KVM, which this container lacks. The tasks therefore run on <code>cua-bench==0.2.11</code> with small shims (<code>track2/cbsim.py</code>). Only 7 of the 13 basic tasks have reference solutions that work there, so the task pack has 7 tasks, not 10–15.</li>
+    <li><b>Hardware.</b> A40 (Ampere), so there's no fp8. All latencies are A40 numbers.</li>
+    <li><b>Track 1 accuracy.</b> The 4B is scored on the forms data through a whole-screen prompt that matches how <code>cua-bench-s1</code> renders form tasks. Feeding the row verbatim scores lower (0.536 / 0.649).</li>
+    <li><b>Track 2 cost.</b> Self-hosted cost is GPU time while the model is busy, measured one request at a time. Hybrid cost includes the S1 server's time on the same GPU.</li>
+    <li><b>Track 3 scale.</b> This is a proof of concept on one GPU: 25 GRPO iterations from base and 15 from SFT, not a scaling study. The first GRPO run crashed on the container's PID limit and was restarted from scratch with fewer parallel environments. The crashed log is kept in <code>track3/</code>.</li>
+    <li><b>Two harness bugs fixed mid-run, rerun from scratch.</b> A right-click alias broke parsing, and the hybrid typed without focusing the field. The affected rows were rerun before the table above was built.</li>
+  </ul>
+</div></section>
+<hr>
+
+<section class="band" id="repro"><div class="wrap">
+  <h2>Reproduce</h2>
+  <pre>track1/  bench4b.py (variants), forms_data.py, tiny_eval.py, sweep.sh, results/*.json
+track2/  agentbench.py (runner with per-step timing + tokens), cbsim.py (simulated-provider shims),
+         s1_server.py (S1-4B chooser service), serve.sh / run_all.sh (vLLM), analyze.py, runs/*.jsonl
+track3/  env_server.py (RL environment), grpo.py (GRPO / SFT / eval), record_oracle.py, runs/*/
+cua-pr/  0001-cua-s1-CUDA-latency-benchmark.patch  (branch s1-cuda-latency-bench on trycua/cua)</pre>
+  <p class="meta">Pinned inputs: Qwen/Qwen3.5-4B 851bf6e8, cua-ai/cua-s1-4b-0.2 16818868, cua-ai/cua-s1-forms 4a7a9f42. Software: torch 2.15, transformers 5.27, torchao 0.18, vLLM 0.35, cua-bench 0.2.11.</p>
+</div></section>
+
+<script>
+{
+const T1=[
+ ["Naive (repo path, reference kernels)",0.663,34.03,0.713,6.91,17.62,9.2],
+ ["+ fla / causal-conv1d kernels",0.673,20.04,0.714,4.60,8.13,9.2],
+ ["+ letter-only readout",0.673,17.98,0.714,3.90,7.17,8.2],
+ ["+ per-form batching",0.673,13.71,0.714,2.76,5.98,12.7],
+ ["+ shared-prefix reuse",0.673,6.79,0.717,1.49,4.45,23.5],
+ ["+ int8 weight-only",0.673,5.39,0.706,1.56,4.31,20.2],
+ ["+ int8 dyn. activation (eager)",0.668,20.65,0.703,6.29,15.99,20.2],
+ ["cua-s1-forms 706K (GPU)",1.000,0.034,0.9996,0.009,null,0.1]];
+const T2=[
+ {a:"Qwen3.5-0.8B",s:.447,st:10.0,p50:.155,p99:.316,ti:12562,to:139,u:.00045,f:{max_steps:42},par:false},
+ {a:"Qwen3.5-2B",s:.763,st:4.51,p50:.649,p99:1.078,ti:5627,to:296,u:.00047,f:{wrong_done:13,max_steps:5},par:true},
+ {a:"Qwen3.5-4B",s:.763,st:3.70,p50:1.144,p99:2.027,ti:4409,to:203,u:.00068,f:{wrong_done:7,max_steps:11},par:false},
+ {a:"Qwen3.5-9B",s:.868,st:3.37,p50:2.032,p99:4.129,ti:4284,to:197,u:.00097,f:{wrong_done:5,max_steps:5},par:true},
+ {a:"Qwen3.5-35B-A3B Int4",s:.750,st:2.88,p50:.803,p99:1.572,ti:3731,to:147,u:.00037,f:{wrong_done:18,max_steps:1},par:true},
+ {a:"Hybrid S1-4B + Qwen3.5-4B",s:.684,st:7.21,p50:.097,p99:1.976,ti:4261,to:116,u:.00051,f:{wrong_done:6,max_steps:18},par:false}];
+const TASKS={"click-button":[.71,.71,.71,.57,.86,.57,.71],"click-icon":[1,1,1,1,1,1,1],"color-picker":[1,.9,1,1,1,1,1],"right-click-menu":[1,0,.1,0,.5,.8,0],"spreadsheet-cell":[1,0,1,1,1,1,.4],"toggle-switch":[1,.3,.5,.9,.7,.9,.6],"typing-input":[1,0,1,.9,1,0,1]};
+const T3={
+ rows:[["Base",.476,.389,.267,5.0,1.75],["SFT (oracle trajectories)",.937,.917,1.0,2.71,.43],["GRPO from base (25 it, lr 5e-5)",.063,.111,.6,5.0,4.46],["SFT → GRPO (15 it, lr 1e-5)",.889,.889,1.0,2.71,.43]],
+ curve:[.367,.367,.567,.233,.133,.067,.067,.233,.433,.3,.433,.367,.433,.367,.667,.533,.367,.367,.333,.633,.667,.367,.5,.633,.5],
+ curve2:[.933,.867,1,.9,.767,.8,.9,.933,.8,1,.867,.833,.867,.867,.933],
+ title:"3 · On Cua Bench, SFT on oracle trajectories beat GRPO",
+ curvenote:"Grey: GRPO from base (sampled at temperature 1.0, 5 prompts × 6 rollouts per iteration). Mint: GRPO from the SFT adapter. Lines are 5-iteration moving averages. Only 1–5 of 5 groups per iteration had any reward variance, which is the only signal GRPO gets.",
+ tp:"On one A40 pod, the step phase runs at 15.8 environment steps per second across 30 parallel headless-Chromium environments. A reset takes 4.7 s on average with 12 running at once. End to end that's about 1,480 episodes per hour, and an iteration's time splits into 41% policy generation, 28% training, 25% resets and 7% environment steps. Each Chromium environment uses about 110 threads and the container caps PIDs at 5,120, so about 36 live environments is the ceiling per box. Hitting it crashed the first GRPO run.",
+ find:`<div class="two"><div><h3>What happened</h3><ul>
+ <li><b>SFT generalises.</b> 202 oracle steps from 77 successful episodes take held-out-variant success from 38.9% to 91.7% and the unseen toggle-switch task from 26.7% to 100%, with roughly half the steps (2.7 per episode) and 4× fewer parse errors.</li>
+ <li><b>GRPO from base collapsed.</b> Its training reward stayed noisy (0.07–0.67). Under greedy decoding the final policy answers <code>Action: NONE</code>, and when sampled it starts <code>&lt;think&gt;</code> text that runs past the 64-token limit. That gives 4.5 parse errors per episode and 6–11% success.</li>
+ <li><b>The no-op hypothesis was wrong.</b> A pure no-op scores 0.0 on every variant of every task, so the evaluators aren't rewarding inaction. The collapse is a format-collapse problem, not reward hacking.</li>
+ <li><b>SFT → GRPO is stable but adds nothing measurable:</b> 88.9% / 88.9% / 100% vs SFT's 93.7% / 91.7% / 100%. The gap is a few click-button and right-click episodes, and click-button's random layout makes even the reference solution fail 29% of the time.</li></ul></div>
+ <div><h3>What I'd change next</h3><ul>
+ <li>Add a KL term to the reference policy and a small format reward. Neither was in this proof of concept, and both target the collapse seen here.</li>
+ <li>Use larger groups (8–16 rollouts) and more prompts per step. With 5 × 6, many groups were all-pass or all-fail and carried no signal.</li>
+ <li>Use harder or procedurally generated variants. Once SFT is at about 92%, the 6 basic tasks are near saturation, so RL has little left to learn on them.</li>
+ <li>Batch rollouts through vLLM with periodic weight sync. Generation is 41% of iteration time.</li></ul></div></div>`};
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=(x,d=3)=>x==null?"—":Number(x).toFixed(d), pc=x=>x==null?"—":(x*100).toFixed(1)+"%";
+
+const mx=34.03;
+$("#heroBars").innerHTML=T1.slice(0,5).concat([T1[7]]).map((r,i)=>`<div class="bar ${i==4?'hl':''}"><span>${esc(r[0])}</span><div class="t"><i style="width:${Math.max(.4,r[2]/mx*100)}%"></i></div><b>${r[2]<1?r[2].toFixed(3):r[2].toFixed(1)} s</b></div>`).join("");
+
+$("#t1table").innerHTML=`<thead><tr><th>Step</th><th>Real top-1</th><th>Real p50 s/form</th><th>Speedup</th><th>Synth top-1</th><th>Synth p50</th><th>Synth p99</th><th>Speedup</th><th>Peak GiB</th></tr></thead><tbody>`+
+ T1.map((r,i)=>`<tr class="${i==4?'hl':''}"><td>${esc(r[0])}</td><td>${f(r[1])}</td><td>${f(r[2],2)}</td><td>${i<7?(34.03/r[2]).toFixed(1)+"×":"—"}</td><td>${f(r[3])}</td><td>${f(r[4],2)}</td><td>${r[5]==null?"—":f(r[5],2)}</td><td>${i<7?(6.91/r[4]).toFixed(1)+"×":"—"}</td><td>${f(r[6],1)}</td></tr>`).join("")+"</tbody>";
+
+$("#t2table").innerHTML=`<thead><tr><th>Agent</th><th>Success</th><th>Steps / task</th><th>Model s / step p50</th><th>p99</th><th>Input tok / task</th><th>Output tok / task</th><th>$ / success</th><th>Misses</th></tr></thead><tbody>`+
+ T2.map(r=>`<tr class="${r.par?'hl':''}"><td>${esc(r.a)}</td><td>${pc(r.s)}</td><td>${f(r.st,2)}</td><td>${f(r.p50)}</td><td>${f(r.p99)}</td><td>${r.ti.toLocaleString()}</td><td>${r.to}</td><td>$${r.u.toFixed(5)}</td><td>${Object.entries(r.f).map(([k,v])=>`${v} ${k.replace('_',' ')}`).join(", ")}</td></tr>`).join("")+"</tbody>";
+const names=["Reference","0.8B","2B","4B","9B","35B-A3B","Hybrid"];
+$("#t2tasks").innerHTML=`<thead><tr><th>Task</th>${names.map(n=>`<th>${n}</th>`).join("")}</tr></thead><tbody>`+Object.entries(TASKS).map(([t,v])=>`<tr><td>${t}</td>${v.map(x=>`<td>${Math.round(x*100)}%</td>`).join("")}</tr>`).join("")+"</tbody>";
+
+const scatter=$("#scatter");
+function drawScatter(){const W=scatter.clientWidth,H=330,L=46,R=14,Tp=12,B=40;const x0=.0003,x1=.00105,y0=.4,y1=.9;
+ const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>Tp+(y1-v)/(y1-y0)*(H-Tp-B);
+ let g=`<line class="axis" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/><line class="axis" x1="${L}" x2="${L}" y1="${Tp}" y2="${H-B}"/>`;
+ [.4,.5,.6,.7,.8,.9].forEach(v=>g+=`<text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text><line class="axis" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke-dasharray="2 4"/>`);
+ [.0004,.0006,.0008,.001].forEach(v=>g+=`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">$${v.toFixed(4)}</text>`);
+ g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">dollars per successful task (A40 at $0.44/h)</text>`;
+ const fr=T2.filter(r=>r.par).sort((a,b)=>a.u-b.u);
+ g+=`<polyline fill="none" stroke="var(--mintink)" stroke-width="2" points="${fr.map(r=>X(r.u)+","+Y(r.s)).join(" ")}"/>`;
+ const off={"Qwen3.5-2B":[0,-14,"middle"],"Qwen3.5-35B-A3B Int4":[0,22,"start"],"Qwen3.5-9B":[-12,22,"end"]};
+ T2.forEach(r=>{const cx=X(r.u),cy=Y(r.s),o=off[r.a]||[11,4,"start"];g+=`<circle cx="${cx}" cy="${cy}" r="7" fill="${r.par?'var(--mint)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/><text x="${cx+o[0]}" y="${cy+o[1]}" text-anchor="${o[2]}">${esc(r.a.replace('Qwen3.5-',''))}</text>`});
+ scatter.innerHTML=g}
+const ro1=new ResizeObserver(drawScatter);ro1.observe(scatter);
+
+function renderT3(){
+ const g=T3.rows[2], done=g[1]!=null;
+ $("#k3").textContent=pc(T3.rows[1][2]);
+ $("#k3t").textContent="held-out-variant success for Qwen3.5-0.8B after SFT on oracle trajectories (base 38.9%). GRPO didn't beat it.";
+ const sp=["Training variants","Held-out variants","Held-out task"];
+ $("#t3bars").innerHTML=sp.map((s,j)=>`<p class="meta" style="margin:12px 0 4px">${s}</p><div class="bars">`+T3.rows.map((r,i)=>`<div class="bar ${i==1?'hl':''}"><span>${esc(r[0])}</span><div class="t"><i style="width:${(r[j+1]||0)*100}%"></i></div><b>${pc(r[j+1])}</b></div>`).join("")+"</div>").join("");
+ $("#t3table").innerHTML=`<thead><tr><th>Policy</th><th>Train</th><th>Held-out variants</th><th>Held-out task</th><th>Steps / ep</th><th>Parse errors / ep</th></tr></thead><tbody>`+T3.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${pc(r[1])}</td><td>${pc(r[2])}</td><td>${pc(r[3])}</td><td>${f(r[4],2)}</td><td>${f(r[5],2)}</td></tr>`).join("")+"</tbody>";
+ if(T3.tp)$("#t3tp").textContent=T3.tp;
+ if(T3.find)$("#t3find").innerHTML=T3.find;
+ if(T3.title)$("#t3h").textContent=T3.title;
+ if(T3.curvenote)$("#t3curvenote").textContent=T3.curvenote;
+}
+renderT3();
+const curve=$("#curve");
+function drawCurve(){const c=T3.curve;if(!c.length){curve.innerHTML=`<text x="0" y="20">Training in progress</text>`;return}
+ const W=curve.clientWidth,H=240,L=40,R=10,Tp=10,B=32,n=c.length;const X=i=>L+i/(Math.max(1,n-1))*(W-L-R),Y=v=>Tp+(1-v)*(H-Tp-B);
+ let g=`<line class="axis" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>`;[0,.25,.5,.75,1].forEach(v=>g+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text><line class="axis" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke-dasharray="2 4"/>`);
+ g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">iteration</text>`;
+ const ma=c.map((_,i)=>{const s=c.slice(Math.max(0,i-4),i+1);return s.reduce((a,b)=>a+b,0)/s.length});
+ const m2=T3.curve2.map((_,i)=>{const s=T3.curve2.slice(Math.max(0,i-4),i+1);return s.reduce((a,b)=>a+b,0)/s.length});
+ g+=`<polyline fill="none" stroke="var(--mut)" stroke-width="2.5" points="${ma.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`;
+ g+=`<polyline fill="none" stroke="var(--mintink)" stroke-width="2.5" points="${m2.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`;
+ g+=`<text x="${X(n-1)}" y="${Y(ma[n-1])+18}" text-anchor="end">from base</text><text x="${X(T3.curve2.length-1)}" y="${Y(m2[m2.length-1])-8}" text-anchor="middle">from SFT</text>`;
+ curve.innerHTML=g}
+const ro2=new ResizeObserver(drawCurve);ro2.observe(curve);
+}
+</script>
+</body></html>

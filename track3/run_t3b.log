@@ -1,0 +1,6 @@
+{"iter": 23, "reward_mean": 0.6333333333333333, "groups_with_signal": 2, "samples": 60, "loss": 0.07784511645634969, "steps_per_ep": 5.0, "rollout_gen_s": 24.6, "rollout_env_s": 3.8, "env_steps": 51, "train_s": 13.5, "iter_s": 60.0}
+{"iter": 24, "reward_mean": 0.5, "groups_with_signal": 2, "samples": 60, "loss": -0.1744596650203069, "steps_per_ep": 5.0, "rollout_gen_s": 24.8, "rollout_env_s": 3.6, "env_steps": 41, "train_s": 13.7, "iter_s": 60.0}
+train {"episodes": 63, "success": 0.06349206349206349, "steps_per_ep": 5.0, "parse_errors_per_ep": 4.4603174603174605, "env_steps_per_s": 0.3119470657457178, "per_task": {"click-button": 0.0, "click-icon": 0.16666666666666666, "color-picker": 0.2222222222222222, "right-click-menu": 0.0, "spreadsheet-cell": 0.0, "typing-input": 0.0}}
+heldout_variants {"episodes": 36, "success": 0.1111111111111111, "steps_per_ep": 5.0, "parse_errors_per_ep": 4.527777777777778, "env_steps_per_s": 0.27113743389171646, "per_task": {"click-button": 0.0, "click-icon": 0.3333333333333333, "color-picker": 0.3333333333333333, "right-click-menu": 0.0, "spreadsheet-cell": 0.0, "typing-input": 0.0}}
+heldout_task {"episodes": 15, "success": 0.6, "steps_per_ep": 5.0, "parse_errors_per_ep": 4.4, "env_steps_per_s": 0.3474887930210595, "per_task": {"toggle-switch": 0.6}}
+T3_DONE

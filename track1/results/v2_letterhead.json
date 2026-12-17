@@ -1,0 +1,37 @@
+{
+ "prefix": false,
+ "chunk": 0,
+ "variant": "lastlogit",
+ "prompt_mode": "screen",
+ "hub_kernels": "YES",
+ "quant": "",
+ "compile": false,
+ "bucket": 0,
+ "load_s": 19.7,
+ "weights_gib": 7.99,
+ "gpu": "NVIDIA A40",
+ "torch": "2.15.0+cu132",
+ "splits": {
+  "demo_real": {
+   "forms": 3,
+   "elements": 196,
+   "top1": 0.6735,
+   "form_acc": 0.0,
+   "p50_form_s": 17.9751,
+   "p99_form_s": 21.0547,
+   "mean_form_s": 18.4947,
+   "elements_per_s": 3.5
+  },
+  "test_synth": {
+   "forms": 100,
+   "elements": 2341,
+   "top1": 0.7138,
+   "form_acc": 0.0,
+   "p50_form_s": 3.9037,
+   "p99_form_s": 7.175,
+   "mean_form_s": 4.0257,
+   "elements_per_s": 5.8
+  }
+ },
+ "peak_gib": 8.25
+}

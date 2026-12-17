@@ -1,0 +1,7 @@
+{"agent": "openai", "model": "qwen3.5-0.8b", "episodes": 76, "success": 0.4473684210526316}
+{"agent": "openai", "model": "qwen3.5-2b", "episodes": 76, "success": 0.75}
+{"agent": "openai", "model": "qwen3.5-4b", "episodes": 76, "success": 0.7631578947368421}
+{"agent": "openai", "model": "qwen3.5-9b", "episodes": 76, "success": 0.8026315789473685}
+{"agent": "openai", "model": "qwen3.5-35b-a3b-int4", "episodes": 76, "success": 0.6447368421052632}
+{"agent": "hybrid", "model": "qwen3.5-4b", "episodes": 76, "success": 0.5}
+ALL_DONE

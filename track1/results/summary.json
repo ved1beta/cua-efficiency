@@ -1,0 +1,165 @@
+{
+ "variants": [
+  {
+   "tag": "v0_naive_refkernels",
+   "desc": "Naive: repo FourBModel.forward, one element/call, reference PyTorch kernels",
+   "peak_gib": 9.25,
+   "demo_real_top1": 0.6633,
+   "demo_real_p50_form_s": 34.0272,
+   "demo_real_p99_form_s": 37.2806,
+   "test_synth_top1": 0.7125,
+   "test_synth_p50_form_s": 6.9133,
+   "test_synth_p99_form_s": 17.6206,
+   "demo_real_speedup_p50": 1.0,
+   "test_synth_speedup_p50": 1.0
+  },
+  {
+   "tag": "v1_naive_hubkernels",
+   "desc": "+ fla / causal-conv1d kernels (Hub kernels)",
+   "peak_gib": 9.25,
+   "demo_real_top1": 0.6735,
+   "demo_real_p50_form_s": 20.0373,
+   "demo_real_p99_form_s": 23.3021,
+   "test_synth_top1": 0.7138,
+   "test_synth_p50_form_s": 4.5983,
+   "test_synth_p99_form_s": 8.1328,
+   "demo_real_speedup_p50": 1.7,
+   "test_synth_speedup_p50": 1.5
+  },
+  {
+   "tag": "v2_letterhead",
+   "desc": "+ letter-only readout (26 lm_head rows, last position only)",
+   "peak_gib": 8.25,
+   "demo_real_top1": 0.6735,
+   "demo_real_p50_form_s": 17.9751,
+   "demo_real_p99_form_s": 21.0547,
+   "test_synth_top1": 0.7138,
+   "test_synth_p50_form_s": 3.9037,
+   "test_synth_p99_form_s": 7.175,
+   "demo_real_speedup_p50": 1.89,
+   "test_synth_speedup_p50": 1.77
+  },
+  {
+   "tag": "v3_batched",
+   "desc": "+ batch a form's elements per forward pass (chunks of 16)",
+   "peak_gib": 12.67,
+   "demo_real_top1": 0.6735,
+   "demo_real_p50_form_s": 13.7061,
+   "demo_real_p99_form_s": 16.9235,
+   "test_synth_top1": 0.7138,
+   "test_synth_p50_form_s": 2.7603,
+   "test_synth_p99_form_s": 5.9771,
+   "demo_real_speedup_p50": 2.48,
+   "test_synth_speedup_p50": 2.5
+  },
+  {
+   "tag": "v4_prefix",
+   "desc": "+ shared-prefix reuse (screen prefilled once per form)",
+   "peak_gib": 23.49,
+   "demo_real_top1": 0.6735,
+   "demo_real_p50_form_s": 6.7917,
+   "demo_real_p99_form_s": 10.4407,
+   "test_synth_top1": 0.7172,
+   "test_synth_p50_form_s": 1.4898,
+   "test_synth_p99_form_s": 4.4476,
+   "demo_real_speedup_p50": 5.01,
+   "test_synth_speedup_p50": 4.64
+  },
+  {
+   "tag": "v5_prefix_int8wo",
+   "desc": "+ torchao int8 weight-only",
+   "peak_gib": 20.17,
+   "demo_real_top1": 0.6735,
+   "demo_real_p50_form_s": 5.3878,
+   "demo_real_p99_form_s": 9.1675,
+   "test_synth_top1": 0.7061,
+   "test_synth_p50_form_s": 1.5612,
+   "test_synth_p99_form_s": 4.3123,
+   "demo_real_speedup_p50": 6.32,
+   "test_synth_speedup_p50": 4.43
+  },
+  {
+   "tag": "v5_prefix_int8dq",
+   "desc": "+ torchao int8 dynamic-activation (eager, no compile)",
+   "peak_gib": 20.17,
+   "demo_real_top1": 0.6684,
+   "demo_real_p50_form_s": 20.6526,
+   "demo_real_p99_form_s": 31.7572,
+   "test_synth_top1": 0.7031,
+   "test_synth_p50_form_s": 6.2861,
+   "test_synth_p99_form_s": 15.9879,
+   "demo_real_speedup_p50": 1.65,
+   "test_synth_speedup_p50": 1.1
+  }
+ ],
+ "tiny_cuda": {
+  "demo_real": {
+   "forms": 3,
+   "elements": 196,
+   "top1_all_options": 1.0,
+   "top1_role_pruned": 1.0,
+   "form_acc_all_options": 1.0,
+   "form_acc_role_pruned": 1.0,
+   "p50_form_s": 0.0341,
+   "p99_form_s": 0.03831,
+   "elements_per_s": 1990.5
+  },
+  "test_synth": {
+   "forms": 100,
+   "elements": 2341,
+   "top1_all_options": 0.9996,
+   "top1_role_pruned": 0.9996,
+   "form_acc_all_options": 0.99,
+   "form_acc_role_pruned": 0.99,
+   "p50_form_s": 0.00946,
+   "p99_form_s": 0.01771,
+   "elements_per_s": 2318.5
+  },
+  "test_synth_full": {
+   "forms": 1040,
+   "elements": 24370,
+   "top1_all_options": 0.9995,
+   "top1_role_pruned": 0.9995,
+   "form_acc_all_options": 0.9894,
+   "form_acc_role_pruned": 0.9894,
+   "p50_form_s": 0.00855,
+   "p99_form_s": 0.01822,
+   "elements_per_s": 2564.7
+  }
+ },
+ "tiny_cpu": {
+  "demo_real": {
+   "forms": 3,
+   "elements": 196,
+   "top1_all_options": 1.0,
+   "top1_role_pruned": 1.0,
+   "form_acc_all_options": 1.0,
+   "form_acc_role_pruned": 1.0,
+   "p50_form_s": 0.43329,
+   "p99_form_s": 0.5309,
+   "elements_per_s": 157.5
+  },
+  "test_synth": {
+   "forms": 100,
+   "elements": 2341,
+   "top1_all_options": 0.9996,
+   "top1_role_pruned": 0.9996,
+   "form_acc_all_options": 0.99,
+   "form_acc_role_pruned": 0.99,
+   "p50_form_s": 0.07238,
+   "p99_form_s": 0.2357,
+   "elements_per_s": 262.9
+  },
+  "test_synth_full": {
+   "forms": 1040,
+   "elements": 24370,
+   "top1_all_options": 0.9995,
+   "top1_role_pruned": 0.9995,
+   "form_acc_all_options": 0.9894,
+   "form_acc_role_pruned": 0.9894,
+   "p50_form_s": 0.06394,
+   "p99_form_s": 0.26375,
+   "elements_per_s": 288.2
+  }
+ }
+}
